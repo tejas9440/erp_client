@@ -1,0 +1,581 @@
+/* =========================================================================
+   ERP DESIGN SYSTEM — index.css
+   Pure White | Apple Blue | Minimal SaaS
+========================================================================= */
+
+/* Google Fonts: Inter */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+/* ---------------------------------------------------------------------------
+   Design Tokens
+--------------------------------------------------------------------------- */
+:root {
+  /* Brand */
+  --color-primary: #0071E3;
+  --color-primary-light: #47A1FF;
+  --color-primary-dark: #005BB7;
+  --color-primary-50: #F5F5F7;
+
+  /* Backgrounds */
+  --color-bg-page: #F5F5F7;
+  --color-bg-card: #FFFFFF;
+  --color-bg-sidebar: #FFFFFF;
+  --color-bg-header: rgba(255, 255, 255, 0.82);
+  --color-bg-hover: #FBFBFD;
+  --color-bg-selected: rgba(0, 113, 227, 0.05);
+
+  /* Border */
+  --color-border: #E5E5E5;
+  --color-border-strong: #D2D2D7;
+
+  /* Text */
+  --color-text-primary: #1D1D1F;
+  --color-text-secondary: #6E6E73;
+  --color-text-muted: #86868B;
+  --color-text-on-dark: #F5F5F7;
+
+  /* Semantic */
+  --color-success: #34C759;
+  --color-success-bg: #EAF9EE;
+  --color-warning: #FF9500;
+  --color-warning-bg: #FFF4E6;
+  --color-error: #FF3B30;
+  --color-error-bg: #FFEBEA;
+  --color-info: #5856D6;
+  --color-info-bg: #EEEEFF;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 64px;
+  --space-3xl: 80px;
+
+  /* Border Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 12px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.08);
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* ---------------------------------------------------------------------------
+   Base Reset
+--------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(0, 113, 227, 0.12);
+  color: var(--color-primary);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Utility Classes
+--------------------------------------------------------------------------- */
+
+/* Cards */
+.erp-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-xl);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.erp-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+
+/* Status Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.badge-success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid #bbf7d0;
+}
+.badge-warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid #fde68a;
+}
+.badge-error {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid #fecaca;
+}
+.badge-info {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+  border: 1px solid #bfdbfe;
+}
+.badge-neutral {
+  background: #f8fafc;
+  color: #64748b;
+  border: 1px solid var(--color-border);
+}
+
+/* Page containers */
+.page-container {
+  padding: var(--space-lg);
+  max-width: 100%;
+}
+
+/* Page header bar */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ---------------------------------------------------------------------------
+   Scrollbar — Subtle Auto-Hide
+--------------------------------------------------------------------------- */
+.scroll-container {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color var(--transition-slow);
+}
+.scroll-container:hover {
+  scrollbar-color: #cbd5e1 transparent;
+}
+.scroll-container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-container::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-base);
+}
+.scroll-container:hover::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+}
+.scroll-container:hover::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+.scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+   Sidebar Active Item
+--------------------------------------------------------------------------- */
+.sidebar-active-item {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-left: 3px solid rgba(255, 255, 255, 0.8);
+  border-radius: 0 8px 8px 0 !important;
+  margin-left: -12px !important;
+  padding-left: 21px !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Notification Toast Animations
+--------------------------------------------------------------------------- */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+@keyframes fadeScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes fadeScaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes progressShrink {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   PDF EXPORT — Premium Design System (preserved)
+========================================================================= */
+.pdf-export {
+  font-family: "Inter", "Helvetica Neue", "Arial", sans-serif;
+  color: #343a40;
+  width: 100%;
+  margin: 0 !important;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pdf-export * {
+  box-sizing: border-box;
+  line-height: 1.55;
+}
+
+.pdf-export .header-with-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.pdf-export .header-with-logo img {
+  height: 60px;
+  width: 60px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.pdf-export .header-with-logo .MuiTypography-h5 {
+  font-family: "Inter", "Montserrat", sans-serif;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  flex: 1;
+  margin: 0;
+}
+
+.pdf-export .MuiPaper-root {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border: none !important;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.pdf-export .MuiTable-root {
+  table-layout: fixed !important;
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+}
+
+.pdf-export .MuiTableCell-body {
+  font-size: 14px !important;
+  padding: 10px 8px !important;
+  text-align: center !important;
+  border: 0.5px solid #eef2f5 !important;
+  background-color: #ffffff !important;
+  vertical-align: middle !important;
+  white-space: normal;
+  word-wrap: break-word;
+  color: #495057;
+}
+
+.txt {
+  font-weight: 550 !important;
+  color: #586e85 !important;
+}
+
+.pdf-export .MuiTableRow-root:nth-of-type(even) .MuiTableCell-body {
+  background-color: #d9e1f77d !important;
+  border-left: 0.5px solid rgba(128, 128, 128, 0.241) !important;
+}
+
+.pdf-export .MuiTableRow-root.break-row .MuiTableCell-body {
+  background-color: #fff8e1 !important;
+  color: #ef6c00 !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  border-top: 2px solid #ffcc80 !important;
+  border-bottom: 2px solid #ffcc80 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 12px 8px !important;
+}
+
+.pdf-export .MuiTypography-body2 {
+  font-size: 14px !important;
+  font-weight: 600;
+  color: #1a237e;
+  white-space: normal;
+  word-wrap: break-word;
+  margin: 3px 0;
+}
+
+.pdf-export .MuiTypography-caption {
+  font-size: 12px !important;
+  color: #6c757d !important;
+  display: block;
+  margin-top: 2px;
+  word-wrap: break-word;
+  font-weight: 500;
+}
+
+.pdf-export .divider {
+  border-top: 1px solid #e0e0e0;
+  margin: 25px 0;
+}
+/* =========================================================================
+   PDF EXPORT - PREMIUM DESIGN SYSTEM
+========================================================================= */
+.pdf-export {
+  font-family: "Inter", "Helvetica Neue", "Arial", sans-serif;
+  color: #343a40;
+  width: 100%;
+  margin: 0 !important;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pdf-export * {
+  box-sizing: border-box;
+  line-height: 1.55;
+}
+
+/* ========================
+   HEADER WITH LOGO & TITLE
+======================== */
+.pdf-export .header-with-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.pdf-export .header-with-logo img {
+  height: 60px;
+  width: 60px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.pdf-export .header-with-logo .MuiTypography-h5 {
+  font-family: "Poppins", "Montserrat", sans-serif;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  flex: 1;
+  margin: 0;
+}
+
+/* ========================
+   SUB HEADER BOX
+======================== */
+
+.pdf-export {
+  font-size: 16px !important;
+  color: #880e4f !important;
+  font-weight: 600;
+  margin: 4px 0 !important;
+  line-height: 1.4;
+}
+
+/* ========================
+   TABLE BASE
+======================== */
+.pdf-export .MuiPaper-root {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  /* border-radius: 10px !important;	 */
+  border: none !important;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.pdf-export .MuiTable-root {
+  table-layout: fixed !important;
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+}
+
+/* ========================
+   TABLE BODY
+======================== */
+.pdf-export .MuiTableCell-body {
+  font-size: 14px !important;
+  padding: 10px 8px !important;
+  text-align: center !important;
+  border: 0.5px solid #eef2f5 !important;
+  background-color: #ffffff !important;
+  vertical-align: middle !important;
+  white-space: normal;
+  word-wrap: break-word;
+  color: #495057;
+}
+.txt {
+  font-weight: 550 !important;
+  color: #586e85 !important;
+}
+
+.pdf-export .MuiTableRow-root:nth-of-type(even) .MuiTableCell-body {
+  background-color: #d9e1f77d !important;
+  border-left: 0.5px solid rgba(128, 128, 128, 0.241) !important;
+}
+
+/* Break row customization */
+.pdf-export .MuiTableRow-root.break-row .MuiTableCell-body {
+  background-color: #fff8e1 !important;
+  color: #ef6c00 !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  border-top: 2px solid #ffcc80 !important;
+  border-bottom: 2px solid #ffcc80 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 12px 8px !important;
+}
+
+/* ========================
+   TYPOGRAPHY INSIDE CELLS
+======================== */
+.pdf-export .MuiTypography-body2 {
+  font-size: 14px !important;
+  font-weight: 600;
+  color: #1a237e;
+  white-space: normal;
+  word-wrap: break-word;
+  margin: 3px 0;
+}
+
+.pdf-export .MuiTypography-caption {
+  font-size: 12px !important;
+  color: #6c757d !important;
+  display: block;
+  margin-top: 2px;
+  word-wrap: break-word;
+  font-weight: 500;
+}
+
+.pdf-export .divider {
+  border-top: 1px solid #e0e0e0;
+  margin: 25px 0;
+}
+
+/* Scroll container class */
+.scroll-container {
+  overflow: auto;
+  scrollbar-width: none; /* Firefox (hide by default) */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+/* Chrome, Safari, Edge: hide scrollbar by default */
+.scroll-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+}
+
+/* Hide scrollbar thumb initially */
+.scroll-container::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  transition: background-color 0.3s;
+  border-radius: 4px;
+}
+
+/* Hide scrollbar track initially */
+.scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Firefox: show scrollbar on hover via class toggle (JS required if needed) */
+.scroll-container:hover {
+  scrollbar-width: thin;
+}
+
+/* Chrome: show scrollbar thumb on hover */
+.scroll-container:hover::-webkit-scrollbar-thumb {
+  background-color: #b0b0b0;
+}
+
+/* Optional: highlight on hover */
+.scroll-container:hover::-webkit-scrollbar-thumb:hover {
+  background-color: #888;
+}

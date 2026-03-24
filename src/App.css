@@ -1,0 +1,21 @@
+/* index.css */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Roboto', sans-serif;
+}
+
+
+/* .pdf-export {
+	padding: 0 !important;
+	margin: 0 !important;
+	font-size: 10px !important;
+} */
+
+
+/* .pdf-export .MuiBox-root {
+	padding: 0 !important;
+	margin: 0 !important;
+} */
